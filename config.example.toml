@@ -1,0 +1,19 @@
+model = "qwen3:8b"
+ollama_host = "http://127.0.0.1:11434"
+keep_alive = "30m"
+num_ctx = 4096
+allow_shell = false
+max_tool_rounds = 3
+max_context_messages = 50
+max_tool_feedback_chars = 4000
+
+# At summary_threshold_tokens: background recap fires, session stays open.
+# At hard_limit_tokens: another recap fires (urgency=emergency), still no hard clear.
+summary_threshold_tokens = 70000
+hard_limit_tokens = 100000
+
+# Uses repo-root instruction files by default when omitted.
+# instruction_files = [
+#   "D:\personal_projects\ai_bot\QWEN.md",
+#   "D:\personal_projects\ai_bot\python_rules\py_rules.txt",
+# ]
