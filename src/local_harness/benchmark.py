@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from time import perf_counter
 
@@ -25,3 +25,4 @@ def run_benchmark(config: HarnessConfig, prompt: str) -> tuple[float | None, flo
 
     total_latency = perf_counter() - started
     return first_token_latency, total_latency, total_chars
+

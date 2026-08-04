@@ -1,0 +1,53 @@
+﻿[project]
+name = "ai-bot"
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes (includes F403: no import *)
+  "I",   # isort (import sorting)
+  "N",   # naming conventions
+  "UP",  # pyupgrade (modern 3.10+ syntax)
+  "B",   # flake8-bugbear
+  "SIM", # flake8-simplify
+  "C4",  # flake8-comprehensions
+  "T20", # flake8-print (no print())
+  "RUF", # ruff-specific rules
+]
+ignore = [
+  "D100",  # allow missing module docstrings
+  "D101",  # allow missing class docstrings
+  "D102",  # allow missing method docstrings
+  "D103",  # allow missing function docstrings
+  "D104",  # allow missing package docstrings
+  "D105",  # allow missing magic method docstrings
+  "D107",  # allow missing __init__ docstrings
+  "N802",  # allow function names with uppercase (e.g. from JS patterns)
+  "N806",  # allow non-lowercase variable names in functions
+  "SIM108", # allow ternary if-else over if-else (readability preference)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = []
+
+[tool.ruff.lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+

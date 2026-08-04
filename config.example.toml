@@ -1,8 +1,8 @@
-model = "qwen3:8b"
+﻿model = "qwen3:8b"
 ollama_host = "http://127.0.0.1:11434"
 keep_alive = "30m"
-num_ctx = 4096
-allow_shell = false
+num_ctx = 2048
+allow_shell = true
 max_tool_rounds = 3
 max_context_messages = 50
 max_tool_feedback_chars = 4000
@@ -12,8 +12,38 @@ max_tool_feedback_chars = 4000
 summary_threshold_tokens = 70000
 hard_limit_tokens = 100000
 
-# Uses repo-root instruction files by default when omitted.
-# instruction_files = [
-#   "D:\personal_projects\ai_bot\QWEN.md",
-#   "D:\personal_projects\ai_bot\python_rules\py_rules.txt",
+# Always-on universal rules.
+# universal_instruction_files = [
+#   "D:\\personal_projects\\ai_bot\\QWEN.md",
 # ]
+#
+# Language-specific rules only activate when the turn or touched file
+# looks relevant to that language.
+# [language_instruction_files]
+# python = [
+#   "D:\\personal_projects\\ai_bot\\python_rules\\py_rules.txt",
+# ]
+
+# Local skill files are discovered recursively from these directories.
+# Supported names: skill.md, *.skill.md, *.skill.txt, *.skill
+# skill_dirs = [
+#   "D:\\personal_projects\\ai_bot",
+# ]
+#
+# Local plugin commands exposed through plugin_list/plugin_call.
+# [[plugin_tools]]
+# name = "example-json-tool"
+# description = "Reads JSON from stdin and returns stdout"
+# command = "python D:\\tools\\example_plugin.py"
+# requires_approval = true
+#
+# External MCP servers exposed through mcp_list_servers/mcp_list_tools/mcp_call_tool.
+# [[mcp_servers]]
+# name = "example-mcp"
+# command = "python"
+# args = ["D:\\tools\\example_mcp_server.py"]
+# cwd = "D:\\tools"
+# requires_approval = true
+# [mcp_servers.env]
+# EXAMPLE_FLAG = "1"
+

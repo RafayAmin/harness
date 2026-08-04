@@ -1,4 +1,4 @@
-[CmdletBinding(PositionalBinding = $false)]
+﻿[CmdletBinding(PositionalBinding = $false)]
 param(
     [switch]$Reinstall,
     [Parameter(ValueFromRemainingArguments = $true)]
@@ -59,3 +59,4 @@ else {
 }
 
 & $pythonExe -m local_harness @Args
+

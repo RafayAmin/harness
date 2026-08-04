@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+﻿from dataclasses import dataclass, field
 
 
 @dataclass(slots=True)
@@ -40,3 +40,4 @@ class ContextSummary:
     summary: str
     tokens_before: int
     tokens_after: int
+

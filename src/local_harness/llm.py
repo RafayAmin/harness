@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -201,3 +201,4 @@ def extract_tool_call(text: str) -> ParsedToolCall | None:
     if not isinstance(args, dict):
         return None
     return ParsedToolCall(name=name, args=args)
+
